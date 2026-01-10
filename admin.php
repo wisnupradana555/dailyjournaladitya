@@ -41,11 +41,21 @@ if (!isset($_SESSION['username'])) {
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-dark">
-                    <li class="nav-item"><a class="nav-link" href="admin.php?page=dashboard">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="admin.php?page=article">Article</a></li> 
-                    <li class="nav-item"><a class="nav-link" href="admin.php?page=gallery">Gallery</a></li>
-                    <li class="nav-item"><a class="nav-link" href="admin.php?page=user">User</a></li>
-                    <li class="nav-item"><a class="nav-link" href="logout.php">Logout</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.php?page=dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.php?page=article">Article</a>
+                    </li> 
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.php?page=gallery">Gallery</a>
+                    </li> 
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.php?page=user">Manage User</a>
+                    </li> 
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-danger" href="logout.php">Logout</a>
+                    </li> 
                 </ul>
             </div>
         </div>

@@ -17,14 +17,14 @@ function uploadFoto($File){
 	$Allowed = array('jpg', 'png', 'gif', 'jpeg', 'webp');  
 
 	// Check file size
-	if ($FileSize > 500000) {
+	if ($FileSize > 2000000) {
 		$message .= "Sorry, your file is too large, max 500KB. ";
 		$uploadOk = 0;
 	}
 
 	// Allow certain file formats
 	if(!in_array($FileExt, $Allowed)){
-		$message .= "Sorry, only JPG, JPEG, PNG & GIF files are allowed. ";
+		$message .= "Sorry, only JPG, JPEG, PNG, GIF & WEBP files are allowed ";
 		$uploadOk = 0; 
 	}
 

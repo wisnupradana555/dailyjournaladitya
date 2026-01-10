@@ -63,7 +63,7 @@ include "koneksi.php";
     <section id="hero" class="text-center p-5 bg-success-subtle text-sm-start">
         <div class="container">
             <div class="d-sm-flex flex-sm-row-reverse align-items-center">
-                <img src="images/banner.JPG" class="img-fluid d-none d-sm-block" width="300" alt="hero image">
+                <img src="images/banner.jpeg" class="img-fluid d-none d-sm-block" width="300" alt="hero image">
                 <div>
                     <h1 class="fw-bold display-4">Aditya Wisnu Pradana</h1>
                     <h4 class="lead display-6">Seorang remaja dari Ambarawa sebuah kota kecamatan yang terletak di Kabupaten Semarang, Jawa Tengah.</h4>
@@ -76,7 +76,7 @@ include "koneksi.php";
             <h1 class="fw-bold display-4 pb-3 text-center">Profil Mahasiswa</h1>
             <div class="row align-items-center justify-content-center">
                 <div class="col-md-4 text-center">
-                    <img src="images/banner.JPG" alt="Foto Profil" class="img-fluid rounded-circle border border-4 border-white shadow mb-3" style="width: 300px; height: 300px; object-fit: cover;">
+                    <img src="images/banner.jpeg" alt="Foto Profil" class="img-fluid rounded-circle border border-4 border-white shadow mb-3" style="width: 300px; height: 300px; object-fit: cover;">
                 </div>
                 <div class="col-md-6 text-center text-md-start">
                     <h3 class="fw-bold">Aditya Wisnu Pradana</h3>
