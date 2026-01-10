@@ -1,8 +1,6 @@
 <?php
 session_start();
 include "koneksi.php";
-
-// Jika user sudah login, langsung arahkan ke admin.php
 if (isset($_SESSION['username'])) {
     header("location:admin.php");
 }
