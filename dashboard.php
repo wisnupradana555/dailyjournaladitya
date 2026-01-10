@@ -1,13 +1,10 @@
 <?php
-// 1. Sertakan koneksi database
 include "koneksi.php";
 
-// 2. Query untuk menghitung jumlah artikel
 $sql_article = "SELECT * FROM article";
 $hasil_article = $conn->query($sql_article);
 $jumlah_article = $hasil_article->num_rows;
 
-// 3. Query untuk menghitung jumlah gallery
 $sql_gallery = "SELECT * FROM gallery";
 $hasil_gallery = $conn->query($sql_gallery);
 $jumlah_gallery = $hasil_gallery->num_rows;

@@ -63,16 +63,13 @@ $(document).ready(function(){
 <?php
 include "uploadFoto.php";
 
-// Jika tombol simpan diklik
 if (isset($_POST['simpan'])) {
     $judul = $_POST['judul'];
     $isi = $_POST['isi'];
     $tanggal = date("Y-m-d H:i:s");
-    $username = $_SESSION['username']; // Ambil username dari session
+    $username = $_SESSION['username']; 
     $gambar = '';
     $nama_gambar = $_FILES['gambar']['name'];
-
-    // Upload Gambar
     if ($nama_gambar != '') {
         $cek_upload = uploadFoto($_FILES["gambar"]);
         if ($cek_upload['status']) {
@@ -82,10 +79,7 @@ if (isset($_POST['simpan'])) {
             die;
         }
     }
-
-    // Cek apakah ini Edit atau Tambah Baru
     if (isset($_POST['id'])) {
-        // --- LOGIKA EDIT (UPDATE) ---
         $id = $_POST['id'];
         if ($nama_gambar == '') {
             $gambar = $_POST['gambar_lama'];
@@ -97,7 +91,6 @@ if (isset($_POST['simpan'])) {
         $stmt->bind_param("sssssi", $judul, $isi, $gambar, $tanggal, $username, $id);
         $simpan = $stmt->execute();
     } else {
-        // --- LOGIKA TAMBAH BARU (INSERT) ---
         $stmt = $conn->prepare("INSERT INTO gallery (judul, isi, gambar, tanggal, username) VALUES (?, ?, ?, ?, ?)");
         $stmt->bind_param("sssss", $judul, $isi, $gambar, $tanggal, $username);
         $simpan = $stmt->execute();
@@ -112,8 +105,6 @@ if (isset($_POST['simpan'])) {
     $stmt->close();
     $conn->close();
 }
-
-// Jika tombol hapus diklik
 if (isset($_POST['hapus'])) {
     $id = $_POST['id'];
     $gambar = $_POST['gambar'];
