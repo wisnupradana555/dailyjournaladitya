@@ -109,62 +109,68 @@ include "koneksi.php";
     </section>
     <!-- article begin -->
     <section id="article" class="text-center p-5">
+    <section id="article" class="text-center p-5">
     <div class="container">
-        <h1 class="fw-bold display-4 pb-3">article</h1>
+        <h1 class="fw-bold display-4 pb-3">Article</h1>
         <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-        <?php
-        $sql = "SELECT * FROM article ORDER BY tanggal DESC";
-        $hasil = $conn->query($sql); 
-        while($row = $hasil->fetch_assoc()){
-        ?>
-            <div class="col">
-            <div class="card h-100">
-                <img src="images/<?= $row["gambar"]?>" class="card-img-top" alt="..." />
-                <div class="card-body">
-                <h5 class="card-title"><?= $row["judul"]?></h5>
-                <p class="card-text">
-                    <?= $row["isi"]?>
-                </p>
-                </div>
-                <div class="card-footer">
-                <small class="text-body-secondary">
-                    <?= $row["tanggal"]?>
-                </small>
-                </div>
-            </div>
-            </div>
             <?php
-        }
-        ?> 
+            $sql = "SELECT * FROM article ORDER BY tanggal DESC";
+            $hasil = $conn->query($sql); 
+            while($row = $hasil->fetch_assoc()){
+            ?>
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="images/<?= $row["gambar"]?>" class="card-img-top" alt="article image" />
+                        <div class="card-body">
+                            <h5 class="card-title"><?= $row["judul"]?></h5>
+                            <p class="card-text">
+                                <?= $row["isi"]?>
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-body-secondary">
+                                <?= $row["tanggal"]?>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            <?php
+            }
+            ?> 
         </div>
     </div>
     </section>
     <!-- article end -->
     <section id="gallery" class="text-center p-5 bg-success-subtle">
-        <div class="container">
-            <h1 class="fw-bold display-4 pb-3">Gallery</h1>
-            <div id="carouselExample" class="carousel slide">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="images/30September2023.jpeg" class="d-block w-100" alt="gallery 1">
+    <div class="container">
+        <h1 class="fw-bold display-4 pb-3">Gallery</h1>
+        <div id="carouselExample" class="carousel slide">
+            <div class="carousel-inner">
+                <?php
+                // Ambil data dari tabel gallery
+                $sql_gallery = "SELECT * FROM gallery ORDER BY tanggal DESC";
+                $hasil_gallery = $conn->query($sql_gallery);
+                $active = "active";
+                while($row_gallery = $hasil_gallery->fetch_assoc()){
+                ?>
+                    <div class="carousel-item <?= $active; ?>">
+                        <img src="images/<?= $row_gallery["gambar"] ?>" class="d-block w-100" alt="gallery image">
                     </div>
-                    <div class="carousel-item">
-                        <img src="images/ulundanu.avif" class="d-block w-100" alt="gallery 2">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="images/Gwk.webp" class="d-block w-100" alt="gallery 3">
-                    </div>
-                </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
+                <?php 
+                    $active = "";
+                }
+                ?>
             </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
+    </div>
     </section>
     <section id="schedule" class="text-center p-5">
         <div class="container">
