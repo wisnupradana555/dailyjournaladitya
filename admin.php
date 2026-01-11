@@ -3,9 +3,9 @@ session_start();
 
 include "koneksi.php";  
 
-//check jika belum ada user yang login arahkan ke halaman login
 if (!isset($_SESSION['username'])) { 
-	header("location:login.php"); 
+    header("location:login.php"); 
+    exit;
 } 
 ?>
 <!DOCTYPE html>
@@ -18,18 +18,10 @@ if (!isset($_SESSION['username'])) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <style>
-        .bi-youtube {
-            color: #ff0000;
-        }
-        .bi-instagram {
-            color: #E1306C;
-        }
-        [data-bs-theme="dark"] .bi-youtube {
-            color: #ff4444;
-        }
-        [data-bs-theme="dark"] .bi-instagram {
-            color: #ff5d9e;
-        }
+        .bi-youtube { color: #ff0000; }
+        .bi-instagram { color: #E1306C; }
+        [data-bs-theme="dark"] .bi-youtube { color: #ff4444; }
+        [data-bs-theme="dark"] .bi-instagram { color: #ff5d9e; }
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -50,9 +42,12 @@ if (!isset($_SESSION['username'])) {
                     <li class="nav-item">
                         <a class="nav-link" href="admin.php?page=gallery">Gallery</a>
                     </li> 
-                    <li class="nav-item">
-                        <a class="nav-link" href="admin.php?page=user">Manage User</a>
-                    </li> 
+                    
+                    <?php if ($_SESSION['level'] == 'admin') { ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin.php?page=user">Manage User</a>
+                        </li> 
+                    <?php } ?>
                     <li class="nav-item">
                         <a class="nav-link fw-bold text-danger" href="logout.php">Logout</a>
                     </li> 

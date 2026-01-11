@@ -1,3 +1,13 @@
+<?php
+if ($_SESSION['level'] != 'admin') {
+    echo "<script>
+            alert('Anda tidak memiliki akses ke halaman ini!');
+            document.location='admin.php?page=dashboard';
+          </script>";
+    exit;
+}
+?>
+
 <div class="container">
     <button type="button" class="btn btn-secondary mb-2" data-bs-toggle="modal" data-bs-target="#modalTambah">
         <i class="bi bi-plus-lg"></i> Tambah User
@@ -79,6 +89,7 @@ if (isset($_POST['simpan'])) {
     }
 
     if (isset($_POST['id'])) {
+        // Edit User
         $id = $_POST['id'];
         if ($nama_foto == '') { $foto = $_POST['foto_lama']; } 
         else { unlink("images/" . $_POST['foto_lama']); }
@@ -91,6 +102,7 @@ if (isset($_POST['simpan'])) {
              $stmt->bind_param("sssi", $username, $password, $foto, $id);
         }
     } else {
+        // Tambah User Baru
         $stmt = $conn->prepare("INSERT INTO user (username, password, foto) VALUES (?, ?, ?)");
         $stmt->bind_param("sss", $username, $password, $foto);
     }
@@ -106,6 +118,7 @@ if (isset($_POST['simpan'])) {
     $stmt->close();
     $conn->close();
 }
+
 if (isset($_POST['hapus'])) {
     $id = $_POST['id'];
     $foto = $_POST['foto'];
